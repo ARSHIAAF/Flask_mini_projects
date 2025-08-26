@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; }
+        .container { margin-top: 100px; }
+        input { padding: 10px; width: 250px; }
+        button { padding: 10px; }
+        .weather-box { margin-top: 20px; padding: 20px; background: white; display: inline-block; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤How's the skies</h1>
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if weather %}
+            <div class="weather-box">
+                {% if weather.error %}
+                    <p>{{ weather.error }}</p>
+                {% else %}
+                    <h2>{{ weather.city }}</h2>
+                    <p>🌡 {{ weather.temperature }} °C</p>
+                    <p>{{ weather.description }}</p>
+                    <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="icon">
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
